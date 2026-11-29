@@ -177,3 +177,25 @@ html, body { max-width: 100%; overflow-x: hidden; }
         box-shadow: 0 1px 2px rgb(16 16 18 / 0.05), 0 10px 30px -16px rgb(16 16 18 / 0.12);
     }
 }
+
+/* ── Dark portal sidebars: keep the active & hovered menu items legible ───────
+   Mary UI marks the active item `.mary-active-menu bg-base-300` (a light pill).
+   On the dark portal sidebars, with light `text-zinc-100` labels, that reads as
+   light-on-light and disappears. Force the brand acid-yellow pill + dark ink,
+   and give hover a clearly visible tint. (Unlayered + !important so it wins over
+   the per-item utility classes.) */
+:is(.sidebar-teacher, .sidebar-guardian, .sidebar-student,
+    .sidebar-monitor, .sidebar-caissier, .sidebar-platform) .mary-active-menu {
+    background-color: #D4F82A !important;
+    color: #16160F !important;
+    font-weight: 600;
+}
+:is(.sidebar-teacher, .sidebar-guardian, .sidebar-student,
+    .sidebar-monitor, .sidebar-caissier, .sidebar-platform) .mary-active-menu :where(span, p, svg, i) {
+    color: #16160F !important;
+}
+:is(.sidebar-teacher, .sidebar-guardian, .sidebar-student,
+    .sidebar-monitor, .sidebar-caissier, .sidebar-platform) .menu a:not(.mary-active-menu):hover {
+    background-color: rgb(255 255 255 / 0.1) !important;
+    color: #ffffff !important;
+}
